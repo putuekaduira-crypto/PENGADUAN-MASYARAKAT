@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaduan Masyarakat | Layanan Aspirasi Publik</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1746a2;
+            --navy: #101e38;
+            --light: #f4f7fc;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #fff;
+            color: var(--text);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #e9eef5;
+            padding: 17px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 19px;
+        }
+
+        .brand-icon {
+            background: var(--primary);
+            color: white;
+            width: 39px;
+            height: 39px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 11px;
+            margin-right: 8px;
+        }
+
+        .nav-link {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 13px;
+            margin: 0 8px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 21px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(120deg, #edf4ff 0%, #f7faff 55%, #e8f1ff 100%);
+            padding: 85px 0 75px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(37,99,235,.06);
+            right: -100px;
+            top: -130px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #dceaff;
+            color: var(--primary);
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 55px);
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.2;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.9;
+            font-size: 14px;
+            max-width: 490px;
+            margin: 20px 0 28px;
+        }
+
+        .hero-image {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    object-position: center;
+    background: #e8f0e5;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 20px 50px rgba(22,55,110,.12);
+}
+
+        /* STATISTIK */
+        .stats {
+            background: white;
+            padding: 28px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .stat-item {
+            text-align: center;
+            border-right: 1px solid #e5eaf1;
+        }
+
+        .stat-item:last-child {
+            border: none;
+        }
+
+        .stat-item h3 {
+            color: var(--primary);
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* GENERAL SECTION */
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 560px;
+            margin: 13px auto 0;
+        }
+
+        /* SERVICE CARD */
+        .service-section {
+            background: var(--light);
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 14px;
+            height: 100%;
+            border: 1px solid #e9eef5;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(30,64,120,.09);
+            border-color: #c9dcff;
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            background: #eaf2ff;
+            color: var(--primary);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .service-card h5 {
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        /* ABOUT */
+        .about-image {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    object-position: center;
+    background: #fff7eb;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 15px 40px rgba(30,64,120,.08);
+}
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .about-point {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .about-point i {
+            color: var(--primary);
+            font-size: 19px;
+        }
+
+        /* FORM */
+        .contact-section {
+            background: var(--light);
+        }
+
+        .form-wrapper {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            border: 1px solid #e7edf5;
+            box-shadow: 0 10px 35px rgba(30,64,120,.05);
+        }
+
+        .form-label {
+            font-size: 12px;
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #dfe6ef;
+            background: #fbfcfe;
+            padding: 13px 14px;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.09);
+            background: white;
+        }
+
+        .form-control::placeholder {
+            color: #a0aabc;
+        }
+
+        .form-note {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* CTA */
+        .cta {
+            background: var(--navy);
+            padding: 55px 0;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .cta p {
+            font-size: 13px;
+            color: #b6c5db;
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0b1529;
+            color: #aab8ce;
+            padding: 35px 0;
+        }
+
+        footer h5 {
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        footer p {
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #aab8ce;
+            font-size: 12px;
+            display: block;
+            margin-top: 12px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @media (max-width: 767px) {
+            .hero-image {
+    height: 260px;
+    margin-top: 35px;
+}
+
+.about-image {
+    height: 280px;
+    margin-bottom: 30px;
+}
+
+            .stat-item {
+                border: none;
+                padding: 15px 0;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .about-image {
+                height: 260px;
+                margin-bottom: 30px;
+            }
+
+            .form-wrapper {
+                padding: 22px;
+            }
+
+            .cta {
+                text-align: center;
+            }
+
+            .cta .btn {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <span class="brand-icon">
+                <i class="bi bi-megaphone-fill"></i>
+            </span>
+            Pengaduan<span class="text-primary">Masyarakat.</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Beranda</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#layanan">Layanan</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#tentang-kami">Tentang Kami</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#kirim-pesan">Kontak</a>
+                </li>
+                <li class="nav-item ms-lg-3">
+                    <a href="#kirim-pesan" class="btn btn-primary-custom">
+                        Buat Pengaduan <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+                <span class="hero-label">
+                    <i class="bi bi-shield-check me-1"></i>
+                    LAYANAN ASPIRASI MASYARAKAT
+                </span>
+
+                <h1>
+                    Suara Anda,<br>
+                    <span>Perubahan</span> Kita.
+                </h1>
+
+                <p>
+                    Setiap suara memiliki arti. Sampaikan aspirasi,
+                    keluhan, dan laporan Anda untuk menciptakan
+                    lingkungan serta pelayanan publik yang lebih baik.
+                </p>
+
+                <a href="#kirim-pesan" class="btn btn-primary-custom me-2">
+                    Sampaikan Pengaduan
+                    <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
+
+                <a href="#tentang-kami" class="btn btn-outline-primary btn-sm py-2 px-3">
+                    Pelajari Lebih Lanjut
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <img
+                    src="WhatsApp Image 2026-01-14 at 10.03.34.jpeg"
+                    class="hero-image"
+                    alt="Layanan Pengaduan Masyarakat">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- STATISTIK -->
+<section class="stats">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-6 col-lg-3 stat-item">
+                <h3><i class="bi bi-clock-history"></i></h3>
+                <p>Layanan Fleksibel</p>
+            </div>
+
+            <div class="col-6 col-lg-3 stat-item">
+                <h3><i class="bi bi-shield-check"></i></h3>
+                <p>Data Terjaga</p>
+            </div>
+
+            <div class="col-6 col-lg-3 stat-item">
+                <h3><i class="bi bi-lightning-charge"></i></h3>
+                <p>Proses Mudah</p>
+            </div>
+
+            <div class="col-6 col-lg-3 stat-item">
+                <h3><i class="bi bi-people"></i></h3>
+                <p>Untuk Masyarakat</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan" class="section service-section">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-label">APA YANG KAMI SEDIAKAN?</span>
+            <h2 class="section-title">Layanan Pengaduan</h2>
+            <p class="section-desc">
+                Kami menyediakan sarana bagi masyarakat untuk menyampaikan
+                berbagai aspirasi dan permasalahan di lingkungan sekitar.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h5>Layanan Publik</h5>
+                    <p>
+                        Sampaikan keluhan dan masukan mengenai pelayanan
+                        publik agar kualitas layanan semakin baik.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-cone-striped"></i>
+                    </div>
+                    <h5>Infrastruktur</h5>
+                    <p>
+                        Laporkan kerusakan jalan, fasilitas umum,
+                        penerangan, dan masalah infrastruktur lainnya.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+                    <h5>Aspirasi & Saran</h5>
+                    <p>
+                        Berikan ide, saran, dan masukan untuk membantu
+                        menciptakan lingkungan yang lebih baik.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TENTANG KAMI -->
+<section id="tentang-kami" class="section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <img
+                    src="WhatsApp Image 2026-01-14 at 10.11.09.jpeg"
+                    class="about-image shadow-sm"
+                    alt="Tentang Pengaduan Masyarakat">
+            </div>
+
+            <div class="col-lg-6 about-content">
+
+                <span class="section-label">TENTANG KAMI</span>
+
+                <h2 class="section-title">
+                    Bersama Membangun Pelayanan yang Lebih Baik.
+                </h2>
+
+                <p class="mt-4">
+                    Pengaduan Masyarakat merupakan sarana untuk mempermudah
+                    masyarakat dalam menyampaikan aspirasi, keluhan,
+                    maupun laporan terkait berbagai permasalahan
+                    pelayanan publik.
+                </p>
+
+                <p>
+                    Melalui layanan ini, masyarakat dapat berpartisipasi
+                    aktif dalam menyampaikan informasi dan membantu
+                    menciptakan lingkungan yang lebih nyaman.
+                </p>
+
+                <div class="about-point">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Mudah digunakan oleh masyarakat.
+                </div>
+
+                <div class="about-point">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Penyampaian laporan lebih praktis.
+                </div>
+
+                <div class="about-point">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Mendukung transparansi pelayanan publik.
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2>Punya Keluhan atau Aspirasi?</h2>
+                <p>
+                    Jangan ragu untuk menyampaikan suara Anda.
+                    Setiap masukan merupakan langkah menuju perubahan.
+                </p>
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+                <a href="#kirim-pesan" class="btn btn-light fw-bold px-4 py-3">
+                    Kirim Pengaduan
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FORM PENGADUAN -->
+<section id="kirim-pesan" class="section contact-section">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-label">SUARA ANDA PENTING</span>
+            <h2 class="section-title">Sampaikan Pengaduan Anda</h2>
+            <p class="section-desc">
+                Isi formulir berikut dengan informasi yang jelas
+                agar laporan Anda dapat dipahami.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="form-wrapper">
+
+                    <div class="mb-4">
+                        <h4 class="fw-bold fs-5" style="color:#101e38;">
+                            Formulir Pengaduan
+                        </h4>
+                        <p class="form-note">
+                            Lengkapi informasi berikut dengan benar.
+                        </p>
+                    </div>
+
+                    <form id="formPengaduan">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control"
+                                    placeholder="Masukkan nama lengkap"
+                                    required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Alamat Email</label>
+                                <input type="email" class="form-control"
+                                    placeholder="nama@email.com"
+                                    required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Nomor Telepon</label>
+                                <input type="tel" class="form-control"
+                                    placeholder="08xxxxxxxxxx">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Kategori Laporan</label>
+                                <select class="form-select" required>
+                                    <option value="" selected disabled>
+                                        Pilih kategori
+                                    </option>
+                                    <option>Layanan Publik</option>
+                                    <option>Infrastruktur</option>
+                                    <option>Lingkungan</option>
+                                    <option>Saran / Aspirasi</option>
+                                    <option>Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Lokasi Kejadian</label>
+                                <input type="text" class="form-control"
+                                    placeholder="Masukkan lokasi permasalahan">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Isi Pengaduan</label>
+                                <textarea class="form-control" rows="5"
+                                    placeholder="Jelaskan permasalahan atau aspirasi Anda secara lengkap..."
+                                    required></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <p class="form-note">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Pastikan informasi yang disampaikan benar
+                                    dan dapat dipertanggungjawabkan.
+                                </p>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit"
+                                    class="btn btn-primary-custom w-100 py-3">
+                                    <i class="bi bi-send-fill me-2"></i>
+                                    Kirim Pengaduan
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+                <h5>
+                    <i class="bi bi-megaphone-fill text-primary me-2"></i>
+                    Pengaduan Masyarakat.
+                </h5>
+
+                <p>
+                    Media penyampaian aspirasi dan pengaduan masyarakat
+                    untuk mendukung pelayanan publik yang lebih baik,
+                    transparan, dan responsif.
+                </p>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h5>Navigasi</h5>
+                <a href="#">Beranda</a>
+                <a href="#layanan">Layanan</a>
+                <a href="#tentang-kami">Tentang Kami</a>
+                <a href="#kirim-pesan">Kontak</a>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <h5>Informasi</h5>
+                <a href="#layanan">Layanan Pengaduan</a>
+                <a href="#kirim-pesan">Kirim Aspirasi</a>
+                <a href="#tentang-kami">Tentang Website</a>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary mt-4">
+
+        <div class="text-center">
+            <p class="mb-0">
+                &copy; 2026 Pengaduan Masyarakat. Dikembangkan oleh Eka Dwira.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.getElementById('formPengaduan').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        alert('Terima kasih! Pengaduan Anda berhasil dikirim.');
+
+        this.reset();
+    });
+</script>
+</body>
+</html>
